@@ -29,7 +29,6 @@ on:
 
 permissions:
   contents: read
-  models: read
 
 jobs:
   build-shorts-pack:
@@ -42,7 +41,8 @@ jobs:
       - run: pip install edge-tts requests
       - name: Generate Voice and Prompts
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SCRIPT_TEXT: ${{ inputs.script }}
           VISUAL_STYLE: ${{ inputs.style }}
           VOICE_NAME: ${{ inputs.voice }}
