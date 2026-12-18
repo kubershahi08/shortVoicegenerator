@@ -7,6 +7,8 @@ import requests
 SCRIPT_TEXT = os.environ.get("SCRIPT_TEXT", "").strip()
 VISUAL_STYLE = os.environ.get("VISUAL_STYLE", "3D hyper-realistic educational animation")
 VOICE_NAME = os.environ.get("VOICE_NAME", "en-US-AndrewNeural")
+VOICE_RATE = (os.environ.get("VOICE_RATE", "").strip() or "+12%").split()[0]
+VOICE_PITCH = (os.environ.get("VOICE_PITCH", "").strip() or "-3Hz").split()[0]
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
@@ -105,7 +107,9 @@ subprocess.run(
     [
         "edge-tts",
         "--voice", VOICE_NAME,
-        "--rate=+5%",
+        f"--rate={VOICE_RATE}",
+        f"--pitch={VOICE_PITCH}",
+        "--volume=+5%",
         "--file", "clean_script.txt",
         "--write-media", "voiceover.mp3",
         "--write-subtitles", "subtitles.srt",
@@ -113,4 +117,4 @@ subprocess.run(
     check=True,
 )
 
-print("Success! voiceover.mp3, subtitles.srt, ra prompts.md tayar bhayo!")
+print(f"Success! Rate={VOICE_RATE}, Pitch={VOICE_PITCH} ma voiceover.mp3 tayar bhayo!")
