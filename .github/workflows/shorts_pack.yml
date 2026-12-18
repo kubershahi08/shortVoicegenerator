@@ -1,1 +1,56 @@
+name: Shorts Voice and Prompt Generator
 
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'English script (khali chhode script.txt linxa)'
+        required: false
+        default: ''
+      style:
+        description: 'Visual Style'
+        required: true
+        default: 'Zack D. Films 3D realistic CGI'
+        type: choice
+        options:
+          - 'Zack D. Films 3D realistic CGI'
+          - 'National Geographic real wildlife and nature'
+          - 'Dark cinematic sci-fi realism'
+      voice:
+        description: 'English Voice'
+        required: true
+        default: 'en-US-AndrewNeural'
+        type: choice
+        options:
+          - en-US-AndrewNeural
+          - en-US-BrianNeural
+          - en-US-AvaNeural
+          - en-GB-RyanNeural
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  build-shorts-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install edge-tts requests
+      - name: Generate Voice and Prompts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCRIPT_TEXT: ${{ inputs.script }}
+          VISUAL_STYLE: ${{ inputs.style }}
+          VOICE_NAME: ${{ inputs.voice }}
+        run: python generate_shorts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youtube-shorts-pack
+          path: |
+            voiceover.mp3
+            subtitles.srt
+            prompts.md
