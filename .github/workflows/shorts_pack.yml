@@ -24,8 +24,30 @@ on:
         options:
           - en-US-AndrewNeural
           - en-US-BrianNeural
+          - en-US-GuyNeural
           - en-US-AvaNeural
           - en-GB-RyanNeural
+      speed:
+        description: 'Voice Speed'
+        required: true
+        default: '+12% (Slightly Fast - Best)'
+        type: choice
+        options:
+          - '+10% (Natural Fast)'
+          - '+12% (Slightly Fast - Best)'
+          - '+15% (Energetic Shorts)'
+          - '+18% (Very Fast)'
+          - '+5% (Normal)'
+      pitch:
+        description: 'Voice Pitch'
+        required: true
+        default: '-3Hz (Deep Cinematic - Best)'
+        type: choice
+        options:
+          - '-3Hz (Deep Cinematic - Best)'
+          - '-5Hz (Extra Deep Mystery)'
+          - '+0Hz (Natural Original)'
+          - '+2Hz (Bright & Energetic)'
 
 permissions:
   contents: read
@@ -46,6 +68,8 @@ jobs:
           SCRIPT_TEXT: ${{ inputs.script }}
           VISUAL_STYLE: ${{ inputs.style }}
           VOICE_NAME: ${{ inputs.voice }}
+          VOICE_RATE: ${{ inputs.speed }}
+          VOICE_PITCH: ${{ inputs.pitch }}
         run: python generate_shorts.py
       - uses: actions/upload-artifact@v4
         with:
