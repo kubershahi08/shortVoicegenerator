@@ -17,37 +17,38 @@ on:
           - 'National Geographic real wildlife and nature'
           - 'Dark cinematic sci-fi realism'
       voice:
-        description: 'English Voice'
+        description: 'English Voice (Jawan ra Natural)'
         required: true
-        default: 'en-US-AndrewNeural'
+        default: 'en-US-BrianMultilingualNeural'
         type: choice
         options:
-          - en-US-AndrewNeural
-          - en-US-BrianNeural
-          - en-US-GuyNeural
-          - en-US-AvaNeural
+          - en-US-BrianMultilingualNeural
+          - en-US-SteffanNeural
+          - en-US-RogerNeural
+          - en-US-AndrewMultilingualNeural
+          - en-US-EmmaMultilingualNeural
+          - en-US-AvaMultilingualNeural
           - en-GB-RyanNeural
       speed:
         description: 'Voice Speed'
         required: true
-        default: '+12% (Slightly Fast - Best)'
+        default: '+2% (Thikka ko - Best)'
         type: choice
         options:
-          - '+10% (Natural Fast)'
-          - '+12% (Slightly Fast - Best)'
-          - '+15% (Energetic Shorts)'
-          - '+18% (Very Fast)'
-          - '+5% (Normal)'
+          - '+0% (100% Natural Human)'
+          - '+2% (Thikka ko - Best)'
+          - '+5% (Halka Crisp)'
+          - '-3% (Ali Dhilo Clear)'
       pitch:
         description: 'Voice Pitch'
         required: true
-        default: '-3Hz (Deep Cinematic - Best)'
+        default: '+2Hz (Jawan ra Mitho - Best)'
         type: choice
         options:
-          - '-3Hz (Deep Cinematic - Best)'
-          - '-5Hz (Extra Deep Mystery)'
+          - '+2Hz (Jawan ra Mitho - Best)'
           - '+0Hz (Natural Original)'
-          - '+2Hz (Bright & Energetic)'
+          - '+4Hz (Ajha Jawan ra Bright)'
+          - '-1Hz (Halka Serious)'
 
 permissions:
   contents: read
