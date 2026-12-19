@@ -23,15 +23,15 @@ on:
       speed:
         description: 'Voice Speed'
         required: true
-        default: '+4% (Aali Kati Fast - Best)'
+        default: '+6% (1.06x - Aali Chito Best)'
         type: choice
         options:
-          - '+1% (1.01x - Halka)'
-          - '+3% (1.03x - Soft Fast)'
-          - '+4% (Aali Kati Fast - Best)'
-          - '+5% (1.05x - Crisp)'
-          - '+7% (1.07x - Shorts)'
-          - '+0% (1.00x - Normal)'
+          - '+4% (1.04x - Halka Fast)'
+          - '+5% (1.05x - Thikka Fast)'
+          - '+6% (1.06x - Aali Chito Best)'
+          - '+7% (1.07x - Shorts Crisp)'
+          - '+8% (1.08x - Faster)'
+          - '+9% (1.09x - Quick)'
       pitch:
         description: 'Voice Pitch (AI voice ko lagi)'
         required: true
